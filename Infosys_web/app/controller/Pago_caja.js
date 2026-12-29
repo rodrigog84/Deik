@@ -478,6 +478,11 @@ Ext.define('Infosys_web.controller.Pago_caja', {
             var tipodocumento = 105;
         }
 
+        if (tipo_documento.getValue()== 120){
+            
+            var tipodocumento = 120;
+        }
+
         if(vendedor==0  && tipo_documento.getValue() == 1){
             Ext.Msg.alert('Ingrese Datos del Vendedor');
             return;   
@@ -1540,7 +1545,7 @@ Ext.define('Infosys_web.controller.Pago_caja', {
                         var afecto = (neto-desc);
                         var iva = (total-afecto);
 
-                        if(nombre == 101 || nombre == 103 || nombre == 105){ // FACTURA ELECTRONICA o FACTURA EXENTA
+                        if(nombre == 101 || nombre == 103 || nombre == 105 || nombre == 120){ // FACTURA ELECTRONICA, FACTURA EXENTA o BOLETA ELECTRONICA
 
                         // se valida que exista certificado
                         response_certificado = Ext.Ajax.request({
@@ -1761,7 +1766,7 @@ Ext.define('Infosys_web.controller.Pago_caja', {
 
                        var nombre = tipo_docu;
 
-                    if(nombre == 101 || nombre == 103 || nombre == 105){ // FACTURA ELECTRONICA o FACTURA EXENTA
+                    if(nombre == 101 || nombre == 103 || nombre == 105 || nombre == 120){ // FACTURA ELECTRONICA, FACTURA EXENTA o BOLETA ELECTRONICA
 
                         // se valida que exista certificado
                         response_certificado = Ext.Ajax.request({
