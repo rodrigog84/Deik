@@ -1040,22 +1040,22 @@ Ext.define('Infosys_web.controller.Preventa', {
         var observa = viewIngresa.down('#observacionesId').getValue();
         var bolEnable = true;
         var bolDisable = false;
-        viewIngresa.down('#grabapreventa2Id').setDisabled(bolEnable);
+        viewIngresa.down('button[action=grabarpreventa2]').setDisabled(bolEnable);
 
         if(!producto){
-            viewIngresa.down('#grabapreventa2Id').setDisabled(bolDisable);
+            viewIngresa.down('button[action=grabarpreventa2]').setDisabled(bolDisable);
             Ext.Msg.alert('Seleccione Vendedor');
             return;   
         };
      
         if(!finalafectoId){
-            viewIngresa.down('#grabapreventa2Id').setDisabled(bolDisable);
+            viewIngresa.down('button[action=grabarpreventa2]').setDisabled(bolDisable);
             Ext.Msg.alert('Ingrese Productos a la Venta');
             return;   
         };
 
         if(!idpago){
-            viewIngresa.down('#grabapreventa2Id').setDisabled(bolDisable);
+            viewIngresa.down('button[action=grabarpreventa2]').setDisabled(bolDisable);
             Ext.Msg.alert('Ingrese Condicion Venta');
             return;   
         };
@@ -1091,7 +1091,7 @@ Ext.define('Infosys_web.controller.Preventa', {
                  try {
                      resp = Ext.JSON.decode(response.responseText);
                  } catch(e) {
-                     viewIngresa.down('#grabapreventa2Id').setDisabled(bolDisable);
+                     viewIngresa.down('button[action=grabarpreventa2]').setDisabled(bolDisable);
                      Ext.Msg.alert('Error', 'El servidor devolvio una respuesta invalida. Revise si el ticket quedo grabado antes de reintentar.');
                      return;
                  }
@@ -1102,7 +1102,7 @@ Ext.define('Infosys_web.controller.Preventa', {
                
             },
             failure: function(){
-                viewIngresa.down('#grabapreventa2Id').setDisabled(bolDisable);
+                viewIngresa.down('button[action=grabarpreventa2]').setDisabled(bolDisable);
                 Ext.Msg.alert('Error', 'No se pudo grabar la preventa (sin respuesta del servidor). Revise si el ticket quedo grabado antes de reintentar.');
             }
            
@@ -2617,21 +2617,21 @@ Ext.define('Infosys_web.controller.Preventa', {
         var observa = viewIngresa.down('#observaId').getValue();
         var bolEnable = true;
         var bolDisable = false;
-        viewIngresa.down('#grabapreventaId').setDisabled(bolEnable);
+        viewIngresa.down('button[action=grabarpreventa]').setDisabled(bolEnable);
      
         if(!finalafectoId){
-            viewIngresa.down('#grabapreventaId').setDisabled(bolDisable);
+            viewIngresa.down('button[action=grabarpreventa]').setDisabled(bolDisable);
             Ext.Msg.alert('Ingrese Productos a la Venta');
             return;   
         }
         if(!idpago){
-            viewIngresa.down('#grabapreventaId').setDisabled(bolDisable);
+            viewIngresa.down('button[action=grabarpreventa]').setDisabled(bolDisable);
             Ext.Msg.alert('Ingrese Condicion Venta');
             return;   
         } 
         
         if(!vender){
-            viewIngresa.down('#grabapreventaId').setDisabled(bolDisable);
+            viewIngresa.down('button[action=grabarpreventa]').setDisabled(bolDisable);
             Ext.Msg.alert('Seleccione Vendedor');
             return;   
         }       
@@ -2665,7 +2665,7 @@ Ext.define('Infosys_web.controller.Preventa', {
                  try {
                      resp = Ext.JSON.decode(response.responseText);
                  } catch(e) {
-                     viewIngresa.down('#grabapreventaId').setDisabled(bolDisable);
+                     viewIngresa.down('button[action=grabarpreventa]').setDisabled(bolDisable);
                      Ext.Msg.alert('Error', 'El servidor devolvio una respuesta invalida. Revise si el ticket quedo grabado antes de reintentar.');
                      return;
                  }
@@ -2676,7 +2676,7 @@ Ext.define('Infosys_web.controller.Preventa', {
                
             },
             failure: function(){
-                viewIngresa.down('#grabapreventaId').setDisabled(bolDisable);
+                viewIngresa.down('button[action=grabarpreventa]').setDisabled(bolDisable);
                 Ext.Msg.alert('Error', 'No se pudo grabar la preventa (sin respuesta del servidor). Revise si el ticket quedo grabado antes de reintentar.');
             }
            
