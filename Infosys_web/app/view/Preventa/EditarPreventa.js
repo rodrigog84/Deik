@@ -571,6 +571,7 @@ Ext.define('Infosys_web.view.Preventa.EditarPreventa', {
                             xtype: 'button',
                             iconCls: 'icon-save',
                             scale: 'large',
+                            itemId: 'grabapreventa2Id',
                             action: 'grabarpreventa2',
                             text: 'Grabar / Emitir'
                         }
