@@ -1085,13 +1085,25 @@ Ext.define('Infosys_web.controller.Preventa', {
                 afecto: viewIngresa.down('#finalafectoId').getValue(),
                 total: viewIngresa.down('#finaltotalpostId').getValue()
             },
+            timeout: 120000,
             success: function(response){
-                 var resp = Ext.JSON.decode(response.responseText);
+                 var resp;
+                 try {
+                     resp = Ext.JSON.decode(response.responseText);
+                 } catch(e) {
+                     viewIngresa.down('#grabapreventa2Id').setDisabled(bolDisable);
+                     Ext.Msg.alert('Error', 'El servidor devolvio una respuesta invalida. Revise si el ticket quedo grabado antes de reintentar.');
+                     return;
+                 }
                  var idpreventa= resp.idpreventa;
                  viewIngresa.close();
                  stPreventa.load();
                  window.open(preurl + 'preventa/exportPDF/?idpreventa='+id);
                
+            },
+            failure: function(){
+                viewIngresa.down('#grabapreventa2Id').setDisabled(bolDisable);
+                Ext.Msg.alert('Error', 'No se pudo grabar la preventa (sin respuesta del servidor). Revise si el ticket quedo grabado antes de reintentar.');
             }
            
         });
@@ -2647,13 +2659,25 @@ Ext.define('Infosys_web.controller.Preventa', {
                 afecto: viewIngresa.down('#finalafectoId').getValue(),
                 total: viewIngresa.down('#finaltotalpostId').getValue()
             },
-             success: function(response){
-                 var resp = Ext.JSON.decode(response.responseText);
+            timeout: 120000,
+            success: function(response){
+                 var resp;
+                 try {
+                     resp = Ext.JSON.decode(response.responseText);
+                 } catch(e) {
+                     viewIngresa.down('#grabapreventaId').setDisabled(bolDisable);
+                     Ext.Msg.alert('Error', 'El servidor devolvio una respuesta invalida. Revise si el ticket quedo grabado antes de reintentar.');
+                     return;
+                 }
                  var idpreventa= resp.idpreventa;
                  viewIngresa.close();
                  stPreventa.load();
                  window.open(preurl + 'preventa/exportPDF/?idpreventa='+idpreventa);
                
+            },
+            failure: function(){
+                viewIngresa.down('#grabapreventaId').setDisabled(bolDisable);
+                Ext.Msg.alert('Error', 'No se pudo grabar la preventa (sin respuesta del servidor). Revise si el ticket quedo grabado antes de reintentar.');
             }
            
         });
